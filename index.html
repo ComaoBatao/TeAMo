@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17132b">
+  <meta name="description" content="O nosso pequeno universo, desde 16 de novembro de 2026.">
+  <title>O Nosso Universo ♡</title>
+  <style>
+    :root{color-scheme:dark;--bg:#141126;--ink:#fff5f9;--muted:#c5b9d1;--pink:#ffb4cc;--gold:#ffdfb4;--line:rgba(255,230,244,.14)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 16px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 18% 15%,#4a294e 0%,transparent 42%),radial-gradient(ellipse at 90% 80%,#34345a 0%,transparent 42%),var(--bg);overflow-x:hidden}
+    .stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}.star{position:absolute;background:#fff3dd;border-radius:50%;box-shadow:0 0 8px #fff0cc;animation:twinkle var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes twinkle{from{opacity:.15}to{opacity:.85}}
+    main{position:relative;width:min(100%,660px);text-align:center}.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 16px}.symbol{font-size:52px;color:var(--pink);line-height:1;text-shadow:0 0 30px #ff8bb978;margin:0 0 15px}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,8vw,4.2rem);font-weight:400;line-height:1.04;letter-spacing:-.05em;margin:0}.subtitle{color:var(--muted);font-size:.96rem;margin:14px 0 32px}
+    .panel{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:28px;padding:clamp(22px,6vw,42px);box-shadow:0 24px 80px #08061155;backdrop-filter:blur(12px)}.counter-label{margin:0;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:.73rem;font-weight:600}.total{display:block;font-size:clamp(5rem,19vw,8.5rem);font-weight:300;line-height:1.12;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:var(--pink);margin:8px 0 0;text-shadow:0 0 45px #ff9fbc35;overflow-wrap:anywhere}.total-word{font-family:Georgia,serif;font-size:1.55rem;font-style:italic;margin:0 0 27px;color:var(--ink)}.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:25px}.part{padding:10px 4px;min-width:0}.part+.part{border-left:1px solid var(--line)}.part strong{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:500;display:block;font-variant-numeric:tabular-nums}.part span{color:var(--muted);font-size:.77rem;letter-spacing:.1em;text-transform:uppercase}
+    .milestones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 0}.mini{background:#ffffff08;border:1px solid var(--line);border-radius:19px;padding:19px 12px}.mini h2{color:var(--muted);font-size:.75rem;font-weight:500;margin:0 0 9px}.mini strong{display:block;color:var(--gold);font-size:1.5rem;font-weight:500;font-variant-numeric:tabular-nums}.mini small{display:block;color:var(--muted);margin:7px 0 0;font-size:.77rem}.progress-box{text-align:left;margin-top:15px;padding:20px;border:1px solid var(--line);border-radius:19px;background:#ffffff08}.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.8rem;color:var(--muted);margin-bottom:11px}.progress-head strong{color:var(--pink);font-weight:600}.track{height:7px;border-radius:99px;background:#ffffff14;overflow:hidden}.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d897db,var(--pink),var(--gold));transition:width .6s ease}.note{font-family:Georgia,serif;font-style:italic;color:#e5c7dc;font-size:1.08rem;line-height:1.6;margin:29px 0 10px}.footer{color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin:0}.error{color:var(--gold);margin:12px 0 0} @media(max-width:350px){.milestones{grid-template-columns:1fr}.panel{padding:20px 14px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.star{opacity:.5}}
+    .countdown-panel{margin-top:15px;padding:23px 16px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ffb4cc0b)}.countdown-panel h2{margin:0 0 7px;font-family:Georgia,serif;font-weight:400;font-size:1.55rem;color:var(--ink)}.countdown-date{margin:0 0 19px;color:var(--muted);font-size:.84rem}.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.countdown-unit{padding:13px 3px;border-radius:13px;background:#ffffff09;border:1px solid var(--line)}.countdown-unit strong{display:block;color:var(--pink);font-size:clamp(1.45rem,6.4vw,2.4rem);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}.countdown-unit span{display:block;margin-top:8px;font-size:clamp(.58rem,2.5vw,.72rem);color:var(--muted)}.countdown-caption{color:var(--gold);font-size:.75rem;margin:16px 0 0;letter-spacing:.04em}
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <main>
+    <header>
+      <p class="eyebrow">A nossa história</p>
+      <div class="symbol" aria-hidden="true">♡</div>
+      <h1>O Nosso Universo</h1>
+      <p class="subtitle">Desde 16 de novembro de 2026</p>
+    </header>
+    <section class="panel" aria-label="Tempo de namoro">
+      <p class="counter-label" id="counter-label">Estamos juntos há</p>
+      <strong class="total" id="total">0</strong>
+      <p class="total-word" id="total-word">dias de nós</p>
+      <div class="parts">
+        <div class="part"><strong id="years">0</strong><span>Anos</span></div>
+        <div class="part"><strong id="months">0</strong><span>Meses</span></div>
+        <div class="part"><strong id="days">0</strong><span>Dias</span></div>
+      </div>
+      <p class="error" id="message" hidden></p>
+    </section>
+    <section class="countdown-panel" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Até ao próximo mês de namoro</h2>
+      <p class="countdown-date" id="countdown-date">…</p>
+      <div class="countdown-grid" role="timer" aria-label="Tempo restante até ao próximo mês de namoro" aria-live="off">
+        <div class="countdown-unit"><strong id="timer-days">00</strong><span>Dias</span></div>
+        <div class="countdown-unit"><strong id="timer-hours">00</strong><span>Horas</span></div>
+        <div class="countdown-unit"><strong id="timer-minutes">00</strong><span>Minutos</span></div>
+        <div class="countdown-unit"><strong id="timer-seconds">00</strong><span>Segundos</span></div>
+      </div>
+      <p class="countdown-caption" id="countdown-caption"></p>
+    </section>
+    <section class="milestones" aria-label="Próximas datas especiais">
+      <article class="mini"><h2>Próximo mês de namoro</h2><strong id="next-month">…</strong><small id="month-date"></small></article>
+      <article class="mini"><h2>Próximo aniversário</h2><strong id="next-year">…</strong><small id="year-date"></small></article>
+    </section>
+    <section class="progress-box" aria-label="Progresso até ao próximo aniversário">
+      <div class="progress-head"><span id="progress-label">A caminho de 1 ano juntos</span><strong id="percent">0%</strong></div>
+      <div class="track" id="progress" role="progressbar" aria-label="Progresso até ao próximo aniversário" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+    </section>
+    <p class="note">De todas as estrelas do universo,<br>encontrámo-nos um ao outro.</p>
+    <p class="footer">16.11.2026 &nbsp; ♡ &nbsp; Para sempre</p>
+    <noscript><p>Ativa o JavaScript para veres o contador automático.</p></noscript>
+  </main>
+  <script>
+    // Data inicial: ano, mês (1–12), dia. O contador usa o calendário de Portugal.
+    const START = {year:2026, month:11, day:16};
+    const DAY = 86400000;
+    const start = new Date(Date.UTC(START.year, START.month - 1, START.day));
+    const get = id => document.getElementById(id);
+    const calendar = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'numeric',day:'numeric'});
+    const dateFormat = new Intl.DateTimeFormat('pt-PT',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+    const lisbonClock = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+    // Convert a calendar date into actual midnight in Lisbon, including summer time.
+    function lisbonMidnight(date){
+      const target=date.getTime();let instant=target;
+      for(let i=0;i<4;i++){
+        const p=Object.fromEntries(lisbonClock.formatToParts(new Date(instant)).map(x=>[x.type,x.value]));
+        const local=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+        const adjustment=target-local;
+        instant+=adjustment;if(!adjustment)break;
+      }
+      return instant;
+    }
+    function today(realNow=new Date()){
+      const p=Object.fromEntries(calendar.formatToParts(realNow).map(x=>[x.type,x.value]));
+      return new Date(Date.UTC(+p.year,+p.month-1,+p.day));
+    }
+    function anniversary(months){
+      const d=new Date(Date.UTC(START.year,START.month-1+months,1));
+      const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+      d.setUTCDate(Math.min(START.day,last));return d;
+    }
+    const difference=(a,b)=>Math.round((a-b)/DAY);
+    const inDays=n=>n===0?'É hoje!':n===1?'1 dia':`${n.toLocaleString('pt-PT')} dias`;
+    function update(){
+      const realNow=new Date();const now=today(realNow);const elapsed=difference(now,start);const active=elapsed>=0;
+      let completeMonths=active?(now.getUTCFullYear()-START.year)*12+now.getUTCMonth()-(START.month-1):0;
+      if(active&&anniversary(completeMonths)>now)completeMonths--;
+      const years=Math.floor(completeMonths/12), months=completeMonths%12;
+      const days=active?difference(now,anniversary(completeMonths)):0;
+      get('counter-label').textContent=active?'Estamos juntos há':'Faltam';
+      get('total').textContent=Math.abs(elapsed).toLocaleString('pt-PT');
+      get('total-word').textContent=active?(elapsed===1?'dia de nós':'dias de nós'):(elapsed===-1?'dia para começar':'dias para começar');
+      get('years').textContent=years;get('months').textContent=months;get('days').textContent=days;
+      const nextMonth=anniversary(active?completeMonths+1:0);
+      const nextYear=anniversary((years+1)*12);
+      get('next-month').textContent=inDays(difference(nextMonth,now));
+      get('month-date').textContent=dateFormat.format(nextMonth);
+      let remaining=Math.max(0,Math.ceil((lisbonMidnight(nextMonth)-realNow.getTime())/1000));
+      const timerDays=Math.floor(remaining/86400);remaining%=86400;
+      const timerHours=Math.floor(remaining/3600);remaining%=3600;
+      const timerMinutes=Math.floor(remaining/60),timerSeconds=remaining%60;
+      for(const [unit,value] of Object.entries({days:timerDays,hours:timerHours,minutes:timerMinutes,seconds:timerSeconds})){
+        get('timer-'+unit).textContent=String(value).padStart(2,'0');
+      }
+      get('countdown-date').textContent=dateFormat.format(nextMonth)+' · 00:00';
+      const nextMilestone=active?completeMonths+1:0;
+      get('countdown-caption').textContent=nextMilestone===0?'O início da nossa história':`A caminho de ${nextMilestone} ${nextMilestone===1?'mês':'meses'} juntos`;
+      get('next-year').textContent=inDays(difference(nextYear,now));
+      get('year-date').textContent=dateFormat.format(nextYear);
+      const previousYear=anniversary(years*12);
+      const progress=active?Math.max(0,Math.min(100,100*difference(now,previousYear)/difference(nextYear,previousYear))):0;
+      get('progress-label').textContent=`A caminho de ${years+1} ${years===0?'ano':'anos'} juntos`;
+      get('percent').textContent=progress.toLocaleString('pt-PT',{maximumFractionDigits:1})+'%';
+      get('fill').style.width=progress+'%';get('progress').setAttribute('aria-valuenow',progress.toFixed(1));
+    }
+    const stars=get('stars');
+    for(let i=0;i<80;i++){const s=document.createElement('i');s.className='star';const size=1+Math.random()*2.2;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;--duration:${2+Math.random()*4}s;--delay:-${Math.random()*6}s`;stars.appendChild(s)}
+    update();setInterval(update,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+  </script>
+</body>
+</html>
