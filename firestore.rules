@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function member() { return request.auth != null && exists(/databases/$(database)/documents/album_members/$(request.auth.uid)); }
+  match /album_members/{uid} { allow read: if member(); allow write: if false; }
+  match /memories/{id} {
+   allow read, delete: if member();
+   allow create: if member() && request.resource.data.author_id == request.auth.uid;
+   allow update: if member() && request.resource.data.author_id == resource.data.author_id;
+  }
+  match /memory_comments/{id} {
+   allow read, delete: if member();
+   allow create: if member() && request.resource.data.author_id == request.auth.uid && exists(/databases/$(database)/documents/memories/$(request.resource.data.memory_id));
+  }
+ }
+}
