@@ -1,0 +1,65 @@
+O NOSSO UNIVERSO ♡ — Update: As Nossas Memórias
+================================================
+
+O index.html mantém os contadores anteriores. O álbum precisa de uma
+configuração inicial no Supabase, mas depois funciona em ambos os telemóveis.
+
+1. Criar um projeto em https://supabase.com/dashboard (usar um projeto dedicado).
+   Guardar a password da base de dados em local seguro; não é a password do álbum.
+2. Abrir SQL Editor > New query, colar o conteúdo de setup.sql e executar Run.
+   Executar uma única vez. Se houver erro, não avançar até o resolver.
+3. Em Authentication > Users > Add user > Create new user, criar duas contas
+   com os vossos emails reais e palavras-passe diferentes e fortes.
+   Confirmar os emails pelo processo de confirmação ou opção Auto Confirm User
+   se tiverem verificado os endereços. Em Authentication > Sign In / Providers
+   desativar novos registos de utilizadores (Allow new users to sign up).
+4. Em SQL Editor > New query, colar e editar estas linhas (substituir os exemplos
+   pelos emails exatos das duas contas e pelos nomes desejados):
+
+   insert into public.album_members (user_id, display_name)
+   select id, 'O meu nome' from auth.users where lower(email) = lower('meu@email.com');
+   insert into public.album_members (user_id, display_name)
+   select id, 'O nome da minha pessoa' from auth.users where lower(email) = lower('outro@email.com');
+   select user_id, display_name from public.album_members;
+
+   Executar e confirmar que o último resultado contém exatamente duas linhas.
+   Se não contiver, verificar os emails e adicionar só o membro em falta.
+   NÃO publicar esta query com emails reais no GitHub.
+5. No Dashboard, abrir Connect ou Settings > API Keys e copiar Project URL
+   (https://...supabase.co) e Publishable key (sb_publishable_...). A chave anon
+   antiga também funciona. NUNCA usar secret key, service_role ou password da BD.
+6. Abrir index.html num editor de texto e procurar:
+   const SUPABASE_URL = 'COLOCA_AQUI_O_PROJECT_URL';
+   const SUPABASE_KEY = 'COLOCA_AQUI_A_PUBLISHABLE_KEY';
+   Substituir apenas o texto entre aspas pelos valores copiados no passo 5.
+7. Substituir index.html no repositório GitHub Pages pelo ficheiro editado.
+   Fazer commit e abrir o endereço do site. Só o index.html precisa de ser
+   publicado. Não colocar emails, passwords, fotos ou queries privadas no GitHub.
+8. Confirmar que em Storage > couple-photos o bucket está PRIVATE (não público).
+   Abrir o site num telemóvel e entrar com a primeira conta. Criar uma memória
+   de teste com uma foto não sensível. Entrar com a segunda conta noutro
+   telemóvel: deverá aparecer a mesma memória. Testar editar, comentar e apagar.
+   Abrir uma janela privada sem login: o álbum não deve mostrar fotografias.
+   Para testar a autorização de forma mais rigorosa, verificar que uma conta
+   não incluída em album_members não lê memórias nem objetos do bucket.
+
+FUNCIONALIDADES E LIMITES
+- Contadores públicos; álbum privado, acessível às duas contas autorizadas.
+- Memórias com título, data, descrição e até 6 fotos de 5 MB cada.
+- Ambos podem editar/apagar qualquer memória e marcar favoritos partilhados.
+- Comentários de ambos, cada pessoa pode apagar os seus próprios comentários.
+- Filtros por mês e favoritos, recordar ao acaso e Neste dia (memórias carregadas).
+- Atualiza ao regressar ao site ou carregar Atualizar; sem sincronização instantânea.
+- Fotos privadas, links temporários de 10 minutos. Não partilhar esses links.
+- O armazenamento depende dos limites do plano Supabase. Não é ilimitado.
+- Se uma gravação falhar após enviar fotos, podem restar ficheiros sem memória;
+  verificar Storage e apagar só ficheiros que não estejam associados a memórias.
+- Não existe recuperação autónoma da palavra-passe nesta versão; gerir contas
+  pelo Dashboard. Fazer cópias de segurança das fotos que não querem perder.
+- Código preparado e testável; a ligação ao vosso projeto só poderá ser
+  verificada depois de criarem o projeto e configurarem as duas contas.
+
+Documentação oficial:
+https://supabase.com/docs/guides/getting-started/api-keys
+https://supabase.com/docs/guides/storage/security/access-control
+https://supabase.com/docs/guides/auth/users
